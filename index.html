@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Medvica - Görüntü Yükle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dae2fd",
+                        "on-surface-variant": "#45464d",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#2170e4",
+                        "tertiary": "#000000",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-container": "#7c839b",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "tertiary-container": "#002113",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-background": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-container": "#009668",
+                        "on-error": "#ffffff",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-container": "#eceef0",
+                        "inverse-surface": "#2d3133",
+                        "surface-tint": "#565e74",
+                        "primary-container": "#131b2e",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-surface": "#191c1e",
+                        "on-primary-fixed": "#131b2e",
+                        "tertiary-fixed": "#6ffbbe",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "outline": "#76777d",
+                        "secondary": "#0058be",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "inverse-on-surface": "#eff1f3",
+                        "background": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "outline-variant": "#c6c6cd",
+                        "surface-bright": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900 shadow-xl z-50 flex flex-col h-full py-6 px-4 font-sans text-sm tracking-tight Inter">
+<div class="mb-8 px-4">
+<h1 class="text-xl font-bold tracking-tighter text-white">Medvica</h1>
+<p class="text-slate-400 text-xs mt-1">Precision Editorial</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 text-slate-400 hover:text-white px-4 py-2 hover:bg-slate-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-active:scale-90 transition-transform">dashboard</span>
+<span>Operasyon Merkezi</span>
+</a>
+<a class="flex items-center gap-3 bg-blue-600 text-white rounded-lg px-4 py-2 transition-all group shadow-md shadow-blue-900/20" href="#">
+<span class="material-symbols-outlined text-[20px] group-active:scale-90 transition-transform" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+<span class="font-medium">Görüntü Yükle</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 hover:text-white px-4 py-2 hover:bg-slate-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-active:scale-90 transition-transform">description</span>
+<span>Raporlar</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 hover:text-white px-4 py-2 hover:bg-slate-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-active:scale-90 transition-transform">biotech</span>
+<span>Laboratuvarlar</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 hover:text-white px-4 py-2 hover:bg-slate-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-active:scale-90 transition-transform">settings</span>
+<span>Ayarlar</span>
+</a>
+</nav>
+<div class="mt-auto pt-4">
+<button class="w-full flex items-center justify-center gap-2 bg-gradient-to-b from-secondary to-secondary-container text-on-secondary rounded-md px-4 py-3 font-medium transition-transform hover:-translate-y-0.5 shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Yeni Hasta
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-slate-50/80 backdrop-blur-md z-40 flex items-center justify-between px-8">
+<div class="flex-1">
+<!-- Search could go here based on 'search_bar: on_left' -->
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="w-full bg-surface-container-lowest border-0 rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-secondary/20 transition-shadow outline-none text-on-surface shadow-[0_2px_10px_rgba(19,27,46,0.02)]" placeholder="Hasta veya Tarama Ara..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 text-slate-500">
+<button class="p-2 hover:text-blue-500 transition-all opacity-80 hover:opacity-100 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:text-blue-500 transition-all opacity-80 hover:opacity-100 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 hover:text-blue-500 transition-all opacity-80 hover:opacity-100 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[28px]">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 mt-16 p-8 overflow-y-auto">
+<div class="max-w-6xl mx-auto space-y-8">
+<header class="mb-8">
+<h2 class="text-[2rem] font-bold text-primary-container leading-tight">Görüntü Yükleme Merkezi</h2>
+<p class="text-[1.125rem] text-on-surface-variant mt-2">DICOM ve JPG formatındaki tıbbi görüntüleri güvenle sisteme aktarın.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Upload Zone (Takes up 2 columns) -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col items-center justify-center min-h-[300px] border border-dashed border-outline-variant/30 hover:border-secondary/50 transition-colors cursor-pointer group shadow-[0_20px_40px_rgba(19,27,46,0.03)]">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-4 group-hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant group-hover:text-secondary transition-colors">cloud_upload</span>
+</div>
+<h3 class="text-[1.125rem] font-semibold text-primary-container mb-2">Dosyaları Buraya Sürükleyin</h3>
+<p class="text-[0.875rem] text-on-surface-variant text-center max-w-sm mb-6">veya bilgisayarınızdan seçmek için tıklayın. DICOM, JPG, PNG formatları desteklenmektedir (Maks. 500MB/dosya).</p>
+<button class="bg-gradient-to-b from-secondary to-secondary-container text-on-secondary rounded-md px-6 py-2.5 font-medium transition-transform hover:-translate-y-0.5 shadow-md shadow-secondary/20">
+                                Dosya Seç
+                            </button>
+</div>
+<!-- Pending Uploads -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_10px_30px_rgba(19,27,46,0.02)]">
+<h3 class="text-[1.125rem] font-semibold text-primary-container mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">sync</span>
+                                Bekleyen Yüklemeler
+                            </h3>
+<div class="space-y-4">
+<!-- Upload Item 1 -->
+<div class="p-4 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-lowest flex items-center justify-center text-on-surface-variant shadow-sm border border-outline-variant/15">
+<span class="material-symbols-outlined text-[20px]">folder_zip</span>
+</div>
+<div>
+<p class="text-[0.875rem] font-medium text-primary-container">Hasta_Ahmet_Yilmaz_MR_Dicom.zip</p>
+<p class="text-[0.6875rem] text-on-surface-variant">245 MB • Kalan süre: 12 sn</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 mt-3 overflow-hidden">
+<div class="bg-secondary h-1.5 rounded-full w-[75%]"></div>
+</div>
+</div>
+<!-- Upload Item 2 -->
+<div class="p-4 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-lowest flex items-center justify-center text-on-surface-variant shadow-sm border border-outline-variant/15">
+<span class="material-symbols-outlined text-[20px]">image</span>
+</div>
+<div>
+<p class="text-[0.875rem] font-medium text-primary-container">Rontgen_Gogus_001.jpg</p>
+<p class="text-[0.6875rem] text-on-surface-variant">4.2 MB • Hazırlanıyor...</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 mt-3 overflow-hidden">
+<div class="bg-secondary-fixed-dim h-1.5 rounded-full w-[10%] animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar Column -->
+<div class="space-y-6">
+<!-- Upload Guidelines -->
+<div class="bg-surface-container-low rounded-xl p-6">
+<h3 class="text-[1.125rem] font-semibold text-primary-container mb-4">Yükleme Kriterleri</h3>
+<ul class="space-y-3 text-[0.875rem] text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed-dim mt-0.5">check_circle</span>
+                                    Hastaya ait kişisel verilerin (PII) anonimleştirildiğinden emin olun.
+                                </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed-dim mt-0.5">check_circle</span>
+                                    DICOM dosyalarını ZIP formatında sıkıştırarak yüklemeniz tavsiye edilir.
+                                </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">info</span>
+                                    Bozuk dosyalar sistem tarafından otomatik olarak reddedilecektir.
+                                </li>
+</ul>
+</div>
+<!-- Mini Status Widget -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_10px_30px_rgba(19,27,46,0.02)]">
+<h3 class="text-[0.875rem] font-medium text-on-surface-variant uppercase tracking-wider mb-4">Ağ Durumu</h3>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed/20 flex items-center justify-center text-tertiary-container">
+<span class="material-symbols-outlined">wifi</span>
+</div>
+<div>
+<p class="text-[1.125rem] font-semibold text-primary-container">Bağlantı Stabil</p>
+<p class="text-[0.875rem] text-on-surface-variant">124 Mbps Yükleme Hızı</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- History Table Area -->
+<div class="mt-8">
+<h3 class="text-[1.125rem] font-semibold text-primary-container mb-4">Yükleme Geçmişi</h3>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(19,27,46,0.02)] border border-outline-variant/15">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="py-3 px-6 text-[0.6875rem] font-medium text-on-surface-variant uppercase tracking-wider">Dosya Adı</th>
+<th class="py-3 px-6 text-[0.6875rem] font-medium text-on-surface-variant uppercase tracking-wider">Hasta ID</th>
+<th class="py-3 px-6 text-[0.6875rem] font-medium text-on-surface-variant uppercase tracking-wider">Tarih</th>
+<th class="py-3 px-6 text-[0.6875rem] font-medium text-on-surface-variant uppercase tracking-wider">Boyut</th>
+<th class="py-3 px-6 text-[0.6875rem] font-medium text-on-surface-variant uppercase tracking-wider">Durum</th>
+</tr>
+</thead>
+<tbody class="text-[0.875rem] text-primary-container">
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-4 px-6 font-medium">Beyin_MR_Serisi_2.zip</td>
+<td class="py-4 px-6 font-mono text-[0.8rem] text-on-surface-variant">PID-98234-A</td>
+<td class="py-4 px-6 text-on-surface-variant">12 Eki 2023, 14:30</td>
+<td class="py-4 px-6 text-on-surface-variant">1.2 GB</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed text-[0.6875rem] font-medium">
+<span class="material-symbols-outlined text-[14px]">check</span> Tamamlandı
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors border-t border-outline-variant/15">
+<td class="py-4 px-6 font-medium">Toraks_CT_Kesitler.zip</td>
+<td class="py-4 px-6 font-mono text-[0.8rem] text-on-surface-variant">PID-10442-B</td>
+<td class="py-4 px-6 text-on-surface-variant">12 Eki 2023, 11:15</td>
+<td class="py-4 px-6 text-on-surface-variant">850 MB</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed text-[0.6875rem] font-medium">
+<span class="material-symbols-outlined text-[14px]">check</span> Tamamlandı
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors border-t border-outline-variant/15">
+<td class="py-4 px-6 font-medium">USG_Batin_03.jpg</td>
+<td class="py-4 px-6 font-mono text-[0.8rem] text-on-surface-variant">PID-76511-C</td>
+<td class="py-4 px-6 text-on-surface-variant">11 Eki 2023, 09:45</td>
+<td class="py-4 px-6 text-on-surface-variant">8 MB</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-error-container text-on-error-container text-[0.6875rem] font-medium">
+<span class="material-symbols-outlined text-[14px]">error</span> Format Hatası
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
